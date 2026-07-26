@@ -9,10 +9,10 @@ def otp_encrypt(plain_text, secret_key):
         
         p_index = alphabet.index(p_char) + 1
         k_index = alphabet.index(k_char) + 1
-        
+
         c_index = p_index + k_index
         c_index_wrapped = ((c_index - 1) % 26) + 1
-        
+
         cipher_text += alphabet[c_index_wrapped - 1]
         
     return cipher_text
@@ -27,7 +27,7 @@ def otp_decrypt(cipher_text, secret_key):
         
         c_index = alphabet.index(c_char) + 1
         k_index = alphabet.index(k_char) + 1
-        
+
         p_index = c_index - k_index
         p_index_wrapped = ((p_index - 1) % 26) + 1
         
@@ -40,7 +40,7 @@ p = "APPLE"
 key = "ELEPHANT"  
 
 encryption = otp_encrypt(p, key)
-print("ENCRYPTION:", encryption)  
+print("ENCRYPTION:", encryption) 
 
 decryption = otp_decrypt(encryption, key)
 print("DECRYPTION:", decryption)  
