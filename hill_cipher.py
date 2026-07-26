@@ -38,12 +38,10 @@ def get_decryption_key(key_matrix):
 
 def hill_encrypt(plaintext, key_matrix):
     ciphertext = ""
-    # Process text in pairs (block size = 2)
     for i in range(0, len(plaintext), 2):
         p1 = alphabet.index(plaintext[i])
         p2 = alphabet.index(plaintext[i + 1])
 
-        # Matrix multiplication: [K] * [P]
         c1 = (key_matrix[0][0] * p1 + key_matrix[0][1] * p2) % 26
         c2 = (key_matrix[1][0] * p1 + key_matrix[1][1] * p2) % 26
 
@@ -56,12 +54,10 @@ def hill_decrypt(ciphertext, key_matrix):
     dec_key = get_decryption_key(key_matrix)
     plaintext = ""
 
-    # Process ciphertext in pairs (block size = 2)
     for i in range(0, len(ciphertext), 2):
         c1 = alphabet.index(ciphertext[i])
         c2 = alphabet.index(ciphertext[i + 1])
 
-        # Matrix multiplication: [K_D] * [C]
         p1 = (dec_key[0][0] * c1 + dec_key[0][1] * c2) % 26
         p2 = (dec_key[1][0] * c1 + dec_key[1][1] * c2) % 26
 
@@ -70,7 +66,6 @@ def hill_decrypt(ciphertext, key_matrix):
     return plaintext
 
 
-# --- Testing with Example from Image 1, 2 & 3 ---
 plaintext = "SAMI"
 key_matrix = [
     [3, 1],

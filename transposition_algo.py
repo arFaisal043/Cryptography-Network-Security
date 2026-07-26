@@ -2,8 +2,7 @@ def encryption(plaintext, key):
     num_cols = len(key)
     num_rows = len(plaintext) // num_cols
     
-    # Step 1: Build priority order for key digits manually
-    # Key: "516290" -> Priorities: [4, 2, 5, 3, 6, 1] (1-based priority)
+    # Step 1: build priority order  --> "516290" -> Priorities: [4, 2, 5, 3, 6, 1]
     priority = []
     for digit in key:
         count = 1
@@ -12,7 +11,7 @@ def encryption(plaintext, key):
                 count += 1
         priority.append(count)
         
-    # Step 2: Fill grid row-by-row
+    # Step 2: fill grid row-by-row
     grid = []
     index = 0
     for r in range(num_rows):
@@ -22,7 +21,7 @@ def encryption(plaintext, key):
             index += 1
         grid.append(row)
         
-    # Step 3: Read columns in priority order (1 to num_cols)
+    # Step 3: col in priority order 
     ciphertext = ""
     for target_prio in range(1, num_cols + 1):
         # Find which column index has this priority
@@ -31,8 +30,6 @@ def encryption(plaintext, key):
             if priority[i] == target_prio:
                 col_idx = i
                 break
-        
-        # Collect letters vertically down that column
         for r in range(num_rows):
             ciphertext += grid[r][col_idx]
             
